@@ -1,0 +1,46 @@
+name: Verify and publish Sentience
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sentience-web-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify relational logic and build
+        run: npm run check
+      - name: Publish verified static release
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          if [[ $(git rev-parse FETCH_HEAD) != "$SOURCE_SHA" ]]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/sentience-release.index"
+          git read-tree --empty
+          git --work-tree="$GITHUB_WORKSPACE/dist" add --all --force -- .
+          built_tree=$(git write-tree)
+          if git fetch --no-tags origin refs/heads/web-release; then
+            parent=$(git rev-parse FETCH_HEAD)
+            if [[ $(git rev-parse "$parent^{tree}") == "$built_tree" ]]; then exit 0; fi
+            release_commit=$(printf 'Publish Sentience %s\n' "$SOURCE_SHA" | git commit-tree "$built_tree" -p "$parent")
+          else
+            release_commit=$(printf 'Publish Sentience %s\n' "$SOURCE_SHA" | git commit-tree "$built_tree")
+          fi
+          git push origin "$release_commit:refs/heads/web-release"

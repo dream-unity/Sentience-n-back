@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#175f8c">
+<meta name="sentience-build" content="3.0.0-nested-relational">
+<title>Sentience-N-back · Nested relational reasoning</title>
+<meta name="description" content="One premise at a time. Compose nested relationships across N-back trials and build cross-domain worlds with the Da Vinci method.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="app">
+<header class="masthead">
+<nav class="page-links" aria-label="Game navigation"><a href="/games/">Games</a><a href="/cognivision/">CogniVision</a><a href="https://github.com/dream-unity/Sentience-n-back" target="_blank" rel="noopener">GitHub</a></nav>
+<p class="eyebrow">Sentience · Nested relational listening</p>
+<h1>Sentience-N-back</h1>
+<p class="intro">Listen to one premise. Combine it with the premise exactly N trials earlier. A logic match means the pair forces a new permitted relationship. Keep every letter’s identity fixed and answer in your mind.</p>
+</header>
+<noscript>JavaScript is needed to run this game. Open this HTML file in a browser with JavaScript enabled.</noscript>
+<details class="settings" id="rel-settings" open>
+<summary>Session settings <span class="settings-summary" id="rel-settings-summary">2-back · 1 premise · 32 patterns · 65% match · continuous listening</span></summary>
+<div class="settings-body">
+<p class="settings-note">Choose your session settings before starting. Premise volume can be changed at any time.</p>
+<div class="setting-grid">
+<div class="field"><label for="rel-n">N-back level</label><select id="rel-n"><option value="2" selected>2-back</option></select></div>
+<input id="rel-premise-count" type="hidden" value="1">
+<div class="field"><label for="rel-probability">Logic match (%)</label><input id="rel-probability" type="number" inputmode="decimal" min="0" max="100" step="any" value="65"><p class="help">0–100%. Applies after the first N trials. Both matches and close non-matches share logical objects; track their roles and operation order.</p></div>
+<div class="field"><label for="rel-resolution">Relational variety</label><select id="rel-resolution"><option value="4">4 — foundational</option><option value="16">16 — expanded</option><option value="32" selected>32 — advanced</option></select><p class="help">Vary how the two premises bind objects, nest operations and establish a logical consequence. Each trial still contains one premise and four letters.</p></div>
+<div class="field"><label for="rel-interval">Seconds per trial</label><input id="rel-interval" type="number" inputmode="decimal" min="0" max="300" step="any" value="0"><p class="help">0 = continuous speech. Otherwise, 0–300 seconds between trial starts; speech always finishes before the next trial.</p></div>
+<div class="field"><label for="rel-session">Session length</label><select id="rel-session"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="110">110 minutes</option><option value="120">2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="300">5 hours</option><option value="360">6 hours</option><option value="open">Open-ended</option></select><p class="help">The current trial finishes before the session ends.</p></div>
+<div class="field"><label for="rel-rate">Speech speed</label><select id="rel-rate"><option value="1" selected>Normal — 1×</option><option value="1.25">Brisk — 1.25×</option><option value="1.5">Fast — 1.5×</option></select></div>
+<select id="rel-gap" hidden aria-label="Single-premise gap"><option value="0" selected>None</option></select>
+
+</div>
+<div class="optional">
+<p class="group-title">Optional number N-back</p>
+<div class="toggle-grid">
+<label class="toggle"><input id="rel-number-task" type="checkbox">Add a number before each premise</label>
+<label class="toggle"><input id="rel-suffix-task" type="checkbox">Add a number after each premise</label>
+</div>
+<p class="help">Each enabled stream draws independently from 1–9. Compare each number with the same position in that stream N trials earlier. The logic match percentage controls premises only.</p>
+<div class="field number-volume-field" id="rel-number-volume-field" hidden><label for="rel-volume">Optional number volume</label><select id="rel-volume"><option value="0">Muted</option><option value="0.2">20%</option><option value="0.4">40%</option><option value="0.6">60%</option><option value="0.8" selected>80%</option><option value="1">100%</option></select><p class="help">Sets the volume of before/after numbers only. The premise slider below is independent.</p></div>
+</div>
+<p class="music-note"><strong>With background music:</strong> start your music, return here, then press Start. For continuous listening, use 0 seconds per trial. The voice recordings load with the page; playback uses one continuous audio stream. A complete offline edition is available below.</p>
+</div>
+</details>
+<div class="session-dock">
+<div class="toolbar" aria-label="Session controls">
+<div class="clock" id="rel-clock" aria-label="Session time">15:00</div>
+<div class="buttons">
+<button class="button primary" type="button" id="rel-start">Start</button>
+<button class="button" type="button" id="rel-pause" disabled>Pause</button>
+<button class="button" type="button" id="rel-stop" disabled>Stop</button>
+<button class="button" type="button" id="rel-test">Test audio</button>
+</div>
+</div>
+<section class="premise-master" aria-label="Premise audio volume">
+<div class="master-label"><label for="rel-premise-volume">Premise audio — master volume</label><output id="rel-premise-volume-value" for="rel-premise-volume">80%</output></div>
+<div class="master-controls"><input id="rel-premise-volume" type="range" min="0" max="200" step="1" value="80" aria-describedby="rel-premise-volume-help"><button class="button" type="button" id="rel-premise-mute" aria-pressed="false" aria-label="Mute premise audio">Mute</button></div>
+<p id="rel-premise-volume-help">0–100%: normal volume. 101–200%: strong speech boost. Adjust while playing. Optional numbers keep their own volume.</p>
+</section>
+</div>
+<div class="session-status"><span class="round" id="rel-round">Ready</span><span class="phase" id="rel-phase" role="status" aria-live="polite">Choose your settings, then Start.</span></div>
+<section class="game" id="rel-game" aria-label="Current relational trial">
+<div class="premise-card">
+<div id="rel-content"><p class="triad" id="rel-triad">Ready when you are.</p></div>
+<div class="paused" id="rel-paused" hidden>Paused.<br>Press Resume to continue.</div>
+</div>
+<div class="warmup" id="rel-warmup" hidden></div>
+<p class="feedback" id="rel-feedback" role="status" aria-live="polite"></p>
+<div class="timing"><div class="timer" aria-hidden="true"><div id="rel-timerbar"></div></div><p class="remaining" id="rel-remaining"></p></div>
+<dl class="session-counts"><div><dt>trials shown</dt><dd id="rel-shown">0</dd></div><div><dt>trials heard</dt><dd id="rel-completed">0</dd></div></dl>
+</section>
+<p class="usage-note">Listening only: answer in your mind. Keep this page visible during play. Pausing hides the premise; Resume replays an interrupted trial. Stop to review the logic behind your comparisons.</p>
+<details class="settings guide" id="rel-guide"><summary>How logic matches work</summary><div class="settings-body" id="rel-guide-body"><p>Each letter keeps its identity. Each comparison uses only the current premise and the premise exactly N trials earlier.</p><p><strong>Processing order:</strong> “A after D” applies D first, then A. “A before D” applies A first, then D. The verb describes the result of that complete sequence. Transformations are deterministic: identical inputs produce identical outputs.</p><p><strong>Distinguishes</strong> gives different outputs. <strong>Merges</strong> gives the same output. <strong>Erases distinctions</strong> additionally establishes that the first operation produced different outputs and the second merged them.</p><p id="rel-match-rule">A match requires a new relationship that follows necessarily from both premises together, and from neither alone: a new equality or distinction, or a contrast between the discrimination achieved by two operations, contexts or processing orders. Contradictory premises never count as a match.</p><div id="rel-rule-examples"><p><strong>A shared nested bridge</strong><br>A after D merges B with C.<br>A after D distinguishes C from E.</p><p>The pair forces A to distinguish B from E after D. Both statements refer to the same A-after-D transformation; its result for C connects the other two objects.</p><p><strong>A close non-match</strong><br>A after D merges B with C.<br>A before D distinguishes C from E.</p><p>The operation order now differs. The shared letters alone do not establish that same inference.</p><p><strong>Learn from comparisons:</strong> use four foundational composition patterns to learn the bridge, or choose 16 or 32 for broader nested reasoning. After stopping, use the review to work out which role or order change made the difference, then apply that rule in a new run. These settings count composition patterns, not additional synonyms.</p></div></div></details>
+<details class="settings guide" id="rel-davinci"><summary>The Da Vinci method <span class="settings-summary">Fixed meanings · vivid mechanisms · cross-domain relationships</span></summary><div class="settings-body"><p>Bind each letter to a concept from a different field. Imagine one coherent mechanism that makes the premise true. Carry those meanings through the run, including when a concept changes its relational role.</p><p>For example, an algorithm can merge two violin passages after an archive has preserved their differences. Picture which information survives each operation. The imagined mechanism follows the same rules as the letters.</p><label for="rel-world" class="group-title">Your letter meanings</label><textarea id="rel-world" rows="8" spellcheck="false" aria-describedby="rel-world-help"></textarea><p class="help" id="rel-world-help">Edit before starting. One letter and meaning per line. These meanings remain fixed for the session and are saved on this device.</p></div></details>
+<details class="settings guide" id="rel-review" hidden><summary>Session logic review <span class="settings-summary" id="rel-review-summary"></span></summary><div class="settings-body"><p class="help">Read the two compared premises together. Every match needs both; all other trials are excluded from that inference.</p><ol class="review-list" id="rel-review-list"></ol></div></details>
+<footer class="footer"><p><a href="./sentience-n-back-offline.html" download>Download the complete offline game</a></p><p>Sentience · Nested relational listening · Version 3.0.0 · 200% speech boost</p><details class="audio-credits">
+<summary>Voice credits</summary>
+<p>Premise narration: locally generated Piper LJSpeech high letter and phrase recordings. Each complete premise is assembled before playback and scheduled through Web Audio. No browser speech service is used. Voice dataset: <a href="https://keithito.com/LJ-Speech-Dataset/" target="_blank" rel="noopener">LJ Speech</a> (public domain).</p>
+<p>Optional spoken numbers: Cameron (Australian English), recorded by CAMSOWN. Copyright (C) 2010–2013 CAMSOWN.com. Adapted from Asterisk Core Sounds, Australian English, version 1.6.1, under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons Attribution 3.0 Unported</a>.</p>
+<p><a href="https://downloads.asterisk.org/pub/telephony/sounds/releases/asterisk-core-sounds-en_AU-sln16-1.6.1.tar.gz" target="_blank" rel="noopener">Original sound archive</a> · <a href="http://voiceover.camsown.com" target="_blank" rel="noopener">CAMSOWN creator page</a>. No endorsement by Cameron, CAMSOWN or the Asterisk project is claimed.</p>
+<p>Modifications: the complete digit recordings were normalised with constant gain and padded with quiet guards. Playback trims outer silence conservatively, adjusts volume and, at faster settings, shortens the complete recording while preserving pitch. The recorded-audio licence applies to the adapted recordings; it does not change the licence of unrelated application code.</p>
+<details><summary>Original recording credits and full licence</summary><pre>core-sounds-en_AU v1.0
+
+Voice - Cameron
+
+Recorded by - CAMSOWN
+
+http://voiceover.camsown.com
+
+Customised recording services available at reasonable prices.
+
+LICENSE FOR VOICE PROMPT FILES
+------------------------------
+
+The voice prompt files distributed herewith are Copyright (C) 2010 - 2013
+CAMSOWN.com, and provided under terms of the following License.  For
+more information, or to purchase custom voice prompt files, please
+visit:
+
+http://voiceover.camsown.com
+
+
+
+
+
+Creative Commons Legal Code
+
+Attribution 3.0 Unported
+
+     CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT
+     PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT
+     CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES
+     THIS INFORMATION ON AN &quot;AS-IS&quot; BASIS. CREATIVE COMMONS MAKES NO
+     WARRANTIES REGARDING THE INFORMATION PROVIDED, AND DISCLAIMS
+     LIABILITY FOR DAMAGES RESULTING FROM ITS USE.
+
+License
+
+   THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS
+   CREATIVE COMMONS PUBLIC LICENSE (&quot;CCPL&quot; OR &quot;LICENSE&quot;). THE WORK IS
+   PROTECTED BY COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE
+   WORK OTHER THAN AS AUTHORIZED UNDER THIS LICENSE OR COPYRIGHT LAW
+   IS PROHIBITED.
+
+   BY EXERCISING ANY RIGHTS TO THE WORK PROVIDED HERE, YOU ACCEPT AND
+   AGREE TO BE BOUND BY THE TERMS OF THIS LICENSE. TO THE EXTENT THIS
+   LICENSE MAY BE CONSIDERED TO BE A CONTRACT, THE LICENSOR GRANTS YOU
+   THE RIGHTS CONTAINED HERE IN CONSIDERATION OF YOUR ACCEPTANCE OF
+   SUCH TERMS AND CONDITIONS.
+
+   1. Definitions a. &quot;Adaptation&quot; means a work based upon the Work, or
+    upon the Work and other pre-existing works, such as a translation,
+    adaptation, derivative work, arrangement of music or other
+    alterations of a literary or artistic work, or phonogram or
+    performance and includes cinematographic adaptations or any other
+    form in which the Work may be recast, transformed, or adapted
+    including in any form recognizably derived from the original,
+    except that a work that constitutes a Collection will not be
+    considered an Adaptation for the purpose of this License. For the
+    avoidance of doubt, where the Work is a musical work, performance
+    or phonogram, the synchronization of the Work in timed-relation
+    with a moving image (&quot;synching&quot;) will be considered an Adaptation
+    for the purpose of this License.  b. &quot;Collection&quot; means a
+    collection of literary or artistic works, such as encyclopedias
+    and anthologies, or performances, phonograms or broadcasts, or
+    other works or subject matter other than works listed in Section
+    1(f) below, which, by reason of the selection and arrangement of
+    their contents, constitute intellectual creations, in which the
+    Work is included in its entirety in unmodified form along with one
+    or more other contributions, each constituting separate and
+    independent works in themselves, which together are assembled into
+    a collective whole. A work that constitutes a Collection will not
+    be considered an Adaptation (as defined above) for the purposes of
+    this License.  c. &quot;Distribute&quot; means to make available to the
+    public the original and copies of the Work or Adaptation, as
+    appropriate, through sale or other transfer of ownership.
+    d. &quot;Licensor&quot; means the individual, individuals, entity or
+    entities that offer(s) the Work under the terms of this License.
+    e. &quot;Original Author&quot; means, in the case of a literary or artistic
+    work, the individual, individuals, entity or entities who created
+    the Work or if no individual or entity can be identified, the
+    publisher; and in addition (i) in the case of a performance the
+    actors, singers, musicians, dancers, and other persons who act,
+    sing, deliver, declaim, play in, interpret or otherwise perform
+    literary or artistic works or expressions of folklore; (ii) in the
+    case of a phonogram the producer being the person or legal entity
+    who first fixes the sounds of a performance or other sounds; and,
+    (iii) in the case of broadcasts, the organization that transmits
+    the broadcast.  f. &quot;Work&quot; means the literary and/or artistic work
+    offered under the terms of this License including without
+    limitation any production in the literary, scientific and artistic
+    domain, whatever may be the mode or form of its expression
+    including digital form, such as a book, pamphlet and other
+    writing; a lecture, address, sermon or other work of the same
+    nature; a dramatic or dramatico-musical work; a choreographic work
+    or entertainment in dumb show; a musical composition with or
+    without words; a cinematographic work to which are assimilated
+    works expressed by a process analogous to cinematography; a work
+    of drawing, painting, architecture, sculpture, engraving or
+    lithography; a photographic work to which are assimilated works
+    expressed by a process analogous to photography; a work of applied
+    art; an illustration, map, plan, sketch or three-dimensional work
+    relative to geography, topography, architecture or science; a
+    performance; a broadcast; a phonogram; a compilation of data to
+    the extent it is protected as a copyrightable work; or a work
+    performed by a variety or circus performer to the extent it is not
+    otherwise considered a literary or artistic work.  g. &quot;You&quot; means
+    an individual or entity exercising rights under this License who
+    has not previously violated the terms of this License with respect
+    to the Work, or who has received express permission from the
+    Licensor to exercise rights under this License despite a previous
+    violation.  h. &quot;Publicly Perform&quot; means to perform public
+    recitations of the Work and to communicate to the public those
+    public recitations, by any means or process, including by wire or
+    wireless means or public digital performances; to make available
+    to the public Works in such a way that members of the public may
+    access these Works from a place and at a place individually chosen
+    by them; to perform the Work to the public by any means or process
+    and the communication to the public of the performances of the
+    Work, including by public digital performance; to broadcast and
+    rebroadcast the Work by any means including signs, sounds or
+    images.  i. &quot;Reproduce&quot; means to make copies of the Work by any
+    means including without limitation by sound or visual recordings
+    and the right of fixation and reproducing fixations of the Work,
+    including storage of a protected performance or phonogram in
+    digital form or other electronic medium.
+
+   2. Fair Dealing Rights. Nothing in this License is intended to
+   reduce, limit, or restrict any uses free from copyright or rights
+   arising from limitations or exceptions that are provided for in
+   connection with the copyright protection under copyright law or
+   other applicable laws.
+
+   3. License Grant. Subject to the terms and conditions of this
+   License, Licensor hereby grants You a worldwide, royalty-free,
+   non-exclusive, perpetual (for the duration of the applicable
+   copyright) license to exercise the rights in the Work as stated
+   below: a. to Reproduce the Work, to incorporate the Work into one
+   or more Collections, and to Reproduce the Work as incorporated in
+   the Collections; b. to create and Reproduce Adaptations provided
+   that any such Adaptation, including any translation in any medium,
+   takes reasonable steps to clearly label, demarcate or otherwise
+   identify that changes were made to the original Work. For example,
+   a translation could be marked &quot;The original work was translated
+   from English to Spanish,&quot; or a modification could indicate &quot;The
+   original work has been modified.&quot;; c. to Distribute and Publicly
+   Perform the Work including as incorporated in Collections; and,
+   d. to Distribute and Publicly Perform Adaptations.  e. For the
+   avoidance of doubt: i. Non-waivable Compulsory License Schemes. In
+   those jurisdictions in which the right to collect royalties through
+   any statutory or compulsory licensing scheme cannot be waived, the
+   Licensor reserves the exclusive right to collect such royalties for
+   any exercise by You of the rights granted under this License;
+   ii. Waivable Compulsory License Schemes. In those jurisdictions in
+   which the right to collect royalties through any statutory or
+   compulsory licensing scheme can be waived, the Licensor waives the
+   exclusive right to collect such royalties for any exercise by You
+   of the rights granted under this License; and, iii. Voluntary
+   License Schemes. The Licensor waives the right to collect
+   royalties, whether individually or, in the event that the Licensor
+   is a member of a collecting society that administers voluntary
+   licensing schemes, via that society, from any exercise by You of
+   the rights granted under this License.
+
+   The above rights may be exercised in all media and formats whether
+   now known or hereafter devised. The above rights include the right
+   to make such modifications as are technically necessary to exercise
+   the rights in other media and formats. Subject to Section 8(f), all
+   rights not expressly granted by Licensor are hereby reserved.
+
+   4. Restrictions. The license granted in Section 3 above is
+   expressly made subject to and limited by the following
+   restrictions: a. You may Distribute or Publicly Perform the Work
+   only under the terms of this License. You must include a copy of,
+   or the Uniform Resource Identifier (URI) for, this License with
+   every copy of the Work You Distribute or Publicly Perform. You may
+   not offer or impose any terms on the Work that restrict the terms
+   of this License or the ability of the recipient of the Work to
+   exercise the rights granted to that recipient under the terms of
+   the License. You may not sublicense the Work. You must keep intact
+   all notices that refer to this License and to the disclaimer of
+   warranties with every copy of the Work You Distribute or Publicly
+   Perform. When You Distribute or Publicly Perform the Work, You may
+   not impose any effective technological measures on the Work that
+   restrict the ability of a recipient of the Work from You to
+   exercise the rights granted to that recipient under the terms of
+   the License. This Section 4(a) applies to the Work as incorporated
+   in a Collection, but this does not require the Collection apart
+   from the Work itself to be made subject to the terms of this
+   License. If You create a Collection, upon notice from any Licensor
+   You must, to the extent practicable, remove from the Collection any
+   credit as required by Section 4(b), as requested. If You create an
+   Adaptation, upon notice from any Licensor You must, to the extent
+   practicable, remove from the Adaptation any credit as required by
+   Section 4(b), as requested.  b. If You Distribute, or Publicly
+   Perform the Work or any Adaptations or Collections, You must,
+   unless a request has been made pursuant to Section 4(a), keep
+   intact all copyright notices for the Work and provide, reasonable
+   to the medium or means You are utilizing: (i) the name of the
+   Original Author (or pseudonym, if applicable) if supplied, and/or
+   if the Original Author and/or Licensor designate another party or
+   parties (e.g., a sponsor institute, publishing entity, journal) for
+   attribution (&quot;Attribution Parties&quot;) in Licensor&#x27;s copyright notice,
+   terms of service or by other reasonable means, the name of such
+   party or parties; (ii) the title of the Work if supplied; (iii) to
+   the extent reasonably practicable, the URI, if any, that Licensor
+   specifies to be associated with the Work, unless such URI does not
+   refer to the copyright notice or licensing information for the
+   Work; and (iv) , consistent with Section 3(b), in the case of an
+   Adaptation, a credit identifying the use of the Work in the
+   Adaptation (e.g., &quot;French translation of the Work by Original
+   Author,&quot; or &quot;Screenplay based on original Work by Original
+   Author&quot;). The credit required by this Section 4 (b) may be
+   implemented in any reasonable manner; provided, however, that in
+   the case of a Adaptation or Collection, at a minimum such credit
+   will appear, if a credit for all contributing authors of the
+   Adaptation or Collection appears, then as part of these credits and
+   in a manner at least as prominent as the credits for the other
+   contributing authors. For the avoidance of doubt, You may only use
+   the credit required by this Section for the purpose of attribution
+   in the manner set out above and, by exercising Your rights under
+   this License, You may not implicitly or explicitly assert or imply
+   any connection with, sponsorship or endorsement by the Original
+   Author, Licensor and/or Attribution Parties, as appropriate, of You
+   or Your use of the Work, without the separate, express prior
+   written permission of the Original Author, Licensor and/or
+   Attribution Parties.  c. Except as otherwise agreed in writing by
+   the Licensor or as may be otherwise permitted by applicable law, if
+   You Reproduce, Distribute or Publicly Perform the Work either by
+   itself or as part of any Adaptations or Collections, You must not
+   distort, mutilate, modify or take other derogatory action in
+   relation to the Work which would be prejudicial to the Original
+   Author&#x27;s honor or reputation. Licensor agrees that in those
+   jurisdictions (e.g.  Japan), in which any exercise of the right
+   granted in Section 3(b) of this License (the right to make
+   Adaptations) would be deemed to be a distortion, mutilation,
+   modification or other derogatory action prejudicial to the Original
+   Author&#x27;s honor and reputation, the Licensor will waive or not
+   assert, as appropriate, this Section, to the fullest extent
+   permitted by the applicable national law, to enable You to
+   reasonably exercise Your right under Section 3(b) of this License
+   (right to make Adaptations) but not otherwise.
+
+   5. Representations, Warranties and Disclaimer
+
+   UNLESS OTHERWISE MUTUALLY AGREED TO BY THE PARTIES IN WRITING,
+   LICENSOR OFFERS THE WORK AS-IS AND MAKES NO REPRESENTATIONS OR
+   WARRANTIES OF ANY KIND CONCERNING THE WORK, EXPRESS, IMPLIED,
+   STATUTORY OR OTHERWISE, INCLUDING, WITHOUT LIMITATION, WARRANTIES
+   OF TITLE, MERCHANTIBILITY, FITNESS FOR A PARTICULAR PURPOSE,
+   NONINFRINGEMENT, OR THE ABSENCE OF LATENT OR OTHER DEFECTS,
+   ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS, WHETHER OR NOT
+   DISCOVERABLE.  SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF
+   IMPLIED WARRANTIES, SO SUCH EXCLUSION MAY NOT APPLY TO YOU.
+
+   6. Limitation on Liability. EXCEPT TO THE EXTENT REQUIRED BY
+   APPLICABLE LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY
+   LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE
+   OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF THE
+   WORK, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+   DAMAGES.
+
+   7. Termination a. This License and the rights granted hereunder
+    will terminate automatically upon any breach by You of the terms
+    of this License.  Individuals or entities who have received
+    Adaptations or Collections from You under this License, however,
+    will not have their licenses terminated provided such individuals
+    or entities remain in full compliance with those
+    licenses. Sections 1, 2, 5, 6, 7, and 8 will survive any
+    termination of this License.  b. Subject to the above terms and
+    conditions, the license granted here is perpetual (for the
+    duration of the applicable copyright in the Work). Notwithstanding
+    the above, Licensor reserves the right to release the Work under
+    different license terms or to stop distributing the Work at any
+    time; provided, however that any such election will not serve to
+    withdraw this License (or any other license that has been, or is
+    required to be, granted under the terms of this License), and this
+    License will continue in full force and effect unless terminated
+    as stated above.
+
+   8. Miscellaneous a. Each time You Distribute or Publicly Perform
+    the Work or a Collection, the Licensor offers to the recipient a
+    license to the Work on the same terms and conditions as the
+    license granted to You under this License.  b. Each time You
+    Distribute or Publicly Perform an Adaptation, Licensor offers to
+    the recipient a license to the original Work on the same terms and
+    conditions as the license granted to You under this License.
+    c. If any provision of this License is invalid or unenforceable
+    under applicable law, it shall not affect the validity or
+    enforceability of the remainder of the terms of this License, and
+    without further action by the parties to this agreement, such
+    provision shall be reformed to the minimum extent necessary to
+    make such provision valid and enforceable.  d. No term or
+    provision of this License shall be deemed waived and no breach
+    consented to unless such waiver or consent shall be in writing and
+    signed by the party to be charged with such waiver or consent.
+    e. This License constitutes the entire agreement between the
+    parties with respect to the Work licensed here. There are no
+    understandings, agreements or representations with respect to the
+    Work not specified here. Licensor shall not be bound by any
+    additional provisions that may appear in any communication from
+    You. This License may not be modified without the mutual written
+    agreement of the Licensor and You.  f. The rights granted under,
+    and the subject matter referenced, in this License were drafted
+    utilizing the terminology of the Berne Convention for the
+    Protection of Literary and Artistic Works (as amended on September
+    28, 1979), the Rome Convention of 1961, the WIPO Copyright Treaty
+    of 1996, the WIPO Performances and Phonograms Treaty of 1996 and
+    the Universal Copyright Convention (as revised on July 24,
+    1971). These rights and subject matter take effect in the relevant
+    jurisdiction in which the License terms are sought to be enforced
+    according to the corresponding provisions of the implementation of
+    those treaty provisions in the applicable national law. If the
+    standard suite of rights granted under applicable copyright law
+    includes additional rights not granted under this License, such
+    additional rights are deemed to be included in the License; this
+    License is not intended to restrict the license of any rights
+    under applicable law.
+
+Creative Commons Notice
+
+     Creative Commons is not a party to this License, and makes no
+     warranty whatsoever in connection with the Work. Creative Commons
+     will not be liable to You or any party on any legal theory for
+     any damages whatsoever, including without limitation any general,
+     special, incidental or consequential damages arising in
+     connection to this license. Notwithstanding the foregoing two (2)
+     sentences, if Creative Commons has expressly identified itself as
+     the Licensor hereunder, it shall have all rights and obligations
+     of Licensor.
+
+     Except for the limited purpose of indicating to the public that
+     the Work is licensed under the CCPL, Creative Commons does not
+     authorize the use by either party of the trademark &quot;Creative
+     Commons&quot; or any related trademark or logo of Creative Commons
+     without the prior written consent of Creative Commons. Any
+     permitted use will be in compliance with Creative Commons&#x27;
+     then-current trademark usage guidelines, as may be published on
+     its website or otherwise made available upon request from time to
+     time.  For the avoidance of doubt, this trademark restriction
+     does not form part of this License.
+
+     Creative Commons may be contacted at http://creativecommons.org/</pre></details>
+</details>
+</footer>
+</main>
+
+<script src="./number-speech-data.js"></script>
+<script src="./audio-clips.js"></script>
+<script src="./relational-core.js"></script>
+<script src="./number-core.js"></script>
+<script src="./audio-player.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

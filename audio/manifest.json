@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "voice": "Piper LJSpeech high",
+  "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/high",
+  "dataset": "https://keithito.com/LJ-Speech-Dataset/",
+  "datasetLicense": "Public domain",
+  "piperVersion": "1.9.0",
+  "modelSha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "configSha256": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14",
+  "processing": "Neural letter and phrase clips, conservative edge trim, constant gain, mono Opus 24 kbit/s. Joined into a trial buffer before playback.",
+  "clips": {
+    "letter-a": {
+      "text": "A.",
+      "file": "letter-a.ogg",
+      "bytes": 1059,
+      "durationSeconds": 0.3019,
+      "sha256": "e536360dbc9d1f275ecc9abe468056dd97d37fc1614b6294c8dd3c8cff0516e1"
+    },
+    "letter-b": {
+      "text": "B.",
+      "file": "letter-b.ogg",
+      "bytes": 904,
+      "durationSeconds": 0.2322,
+      "sha256": "5320e389e8ca4233a9c137a13f0dbc188bcac194f9c2e78817238bb65709aae3"
+    },
+    "letter-c": {
+      "text": "C.",
+      "file": "letter-c.ogg",
+      "bytes": 1253,
+      "durationSeconds": 0.3483,
+      "sha256": "7680d6bc3c16c3c490119ed926cc259e1053da6d8e2aa3b682bdc4b8c754ee16"
+    },
+    "letter-d": {
+      "text": "D.",
+      "file": "letter-d.ogg",
+      "bytes": 990,
+      "durationSeconds": 0.2786,
+      "sha256": "0249a66d32e6d095a70ad45fcb6dbe0032c209d833df6da105d60e5bae65900e"
+    },
+    "letter-e": {
+      "text": "E.",
+      "file": "letter-e.ogg",
+      "bytes": 876,
+      "durationSeconds": 0.2322,
+      "sha256": "2ab3a171b7f3e42fec07d070799c0cfc8503f17ea30a42abfd58f6dc60d1d67f"
+    },
+    "letter-f": {
+      "text": "F.",
+      "file": "letter-f.ogg",
+      "bytes": 764,
+      "durationSeconds": 0.1858,
+      "sha256": "3ab362ac9781656df8ffcf891c7a0b2aef1107cf9ac2db3919fedd2ef90d483b"
+    },
+    "letter-g": {
+      "text": "G.",
+      "file": "letter-g.ogg",
+      "bytes": 1404,
+      "durationSeconds": 0.3947,
+      "sha256": "bc35dd44499534f3cb0e29e8b37cfd328bd08db32b7d8e49a3012a70fcd9b515"
+    },
+    "letter-h": {
+      "text": "H.",
+      "file": "letter-h.ogg",
+      "bytes": 1260,
+      "durationSeconds": 0.3715,
+      "sha256": "fe3fa86b7e78e6239c307208f49b486409781d0da15ea1bb170ce0f96981380b"
+    },
+    "letter-i": {
+      "text": "I.",
+      "file": "letter-i.ogg",
+      "bytes": 998,
+      "durationSeconds": 0.267,
+      "sha256": "c745f744ab619b1a95b5fb83f26b2d948cf97be329c5e60fd51a483be0782cc7"
+    },
+    "letter-j": {
+      "text": "J.",
+      "file": "letter-j.ogg",
+      "bytes": 1217,
+      "durationSeconds": 0.3367,
+      "sha256": "7ab836abb2467415ad33581bb0fae65d3d81107ab687062a407e0e6ca6f4e672"
+    },
+    "letter-k": {
+      "text": "K.",
+      "file": "letter-k.ogg",
+      "bytes": 1172,
+      "durationSeconds": 0.3367,
+      "sha256": "c02a7cffbfc6b9ef9f067e56bea5f2ff9fd28892d0efa2c4c3feb106007084c1"
+    },
+    "letter-l": {
+      "text": "L.",
+      "file": "letter-l.ogg",
+      "bytes": 1184,
+      "durationSeconds": 0.3251,
+      "sha256": "66241b63cbc8d2e3d68ad370822ff0d49b724bec95a76b6b94fdd4842f2aa166"
+    },
+    "letter-m": {
+      "text": "M.",
+      "file": "letter-m.ogg",
+      "bytes": 859,
+      "durationSeconds": 0.2322,
+      "sha256": "34ea36a73a7ca6ea258de37c65d29cc7c5ff540311f3096cf090a8bd64c2d16f"
+    },
+    "letter-n": {
+      "text": "N.",
+      "file": "letter-n.ogg",
+      "bytes": 802,
+      "durationSeconds": 0.1974,
+      "sha256": "19125c337b70bb1789fc588e149613085f56a933e4c9f2335b46021fb2caa1d8"
+    },
+    "letter-o": {
+      "text": "O.",
+      "file": "letter-o.ogg",
+      "bytes": 761,
+      "durationSeconds": 0.1858,
+      "sha256": "bef6d817ece42b76762d9f8e6a1ea898c9e0642889e87f6a236230dce726276e"
+    },
+    "letter-p": {
+      "text": "P.",
+      "file": "letter-p.ogg",
+      "bytes": 1150,
+      "durationSeconds": 0.3135,
+      "sha256": "65e893705d0c3f7a2060615b2a1021d1886ffb34235dd4361a8b81ab7686084a"
+    },
+    "letter-q": {
+      "text": "Q.",
+      "file": "letter-q.ogg",
+      "bytes": 1310,
+      "durationSeconds": 0.3599,
+      "sha256": "91c0986fc3b713f5a5381f9975902b7744d22077a57e1d68fa9f477a980aa81c"
+    },
+    "letter-r": {
+      "text": "R.",
+      "file": "letter-r.ogg",
+      "bytes": 917,
+      "durationSeconds": 0.2438,
+      "sha256": "6d9900b9d6395e91139be47aa24db173e6e91df05f2702dfda5325cc63f5174a"
+    },
+    "letter-s": {
+      "text": "S.",
+      "file": "letter-s.ogg",
+      "bytes": 1532,
+      "durationSeconds": 0.4644,
+      "sha256": "05b42f2b9b66043bd89aca709142da1528a1a0ba348b9db69498ef668474ca83"
+    },
+    "letter-t": {
+      "text": "T.",
+      "file": "letter-t.ogg",
+      "bytes": 1187,
+      "durationSeconds": 0.3367,
+      "sha256": "10d931325762c305cd99a3caeb178443178007d7729ad34c615db0d11b17dff1"
+    },
+    "letter-u": {
+      "text": "U.",
+      "file": "letter-u.ogg",
+      "bytes": 1154,
+      "durationSeconds": 0.3135,
+      "sha256": "80499f3dd7f897824938c118628c75ef013d99bd23b41a56b97f065941f90ac6"
+    },
+    "letter-v": {
+      "text": "V.",
+      "file": "letter-v.ogg",
+      "bytes": 907,
+      "durationSeconds": 0.2438,
+      "sha256": "6c52ae629bc315b6a3f9326ec679631c5418c0a4f1f5aa87111ca6f13c78bd37"
+    },
+    "letter-w": {
+      "text": "W.",
+      "file": "letter-w.ogg",
+      "bytes": 2034,
+      "durationSeconds": 0.6153,
+      "sha256": "9576bc0489f380f09fc63f0e6361888908da670dadac16bb1a9919500c5f7658"
+    },
+    "letter-x": {
+      "text": "X.",
+      "file": "letter-x.ogg",
+      "bytes": 1637,
+      "durationSeconds": 0.4992,
+      "sha256": "46b69988f363aa00dadfa61eb15f762a94648c6d71ecf46ef6fb4481520d3bc6"
+    },
+    "letter-y": {
+      "text": "Y.",
+      "file": "letter-y.ogg",
+      "bytes": 1013,
+      "durationSeconds": 0.267,
+      "sha256": "aa34687c1d684c1fba5a407a2678517a35ec73f76bc495466e641888a4ea0c4b"
+    },
+    "letter-z": {
+      "text": "Z.",
+      "file": "letter-z.ogg",
+      "bytes": 1086,
+      "durationSeconds": 0.2902,
+      "sha256": "05bbfa5ac0e502e4ce7812dcadd3f04aa12bd1c282d7e3258b048df41a14125f"
+    },
+    "distinguishes": {
+      "text": "distinguishes",
+      "file": "distinguishes.ogg",
+      "bytes": 3035,
+      "durationSeconds": 0.9288,
+      "sha256": "dc8fd7395dfbca5047bc145aa77a343a2f2a2ded90134243ee947adb517b9a62"
+    },
+    "merges": {
+      "text": "merges",
+      "file": "merges.ogg",
+      "bytes": 2202,
+      "durationSeconds": 0.6618,
+      "sha256": "0ad917055089fe902cb797937285ecaf4cf1ec9860079214be03b0d0e52bd9d1"
+    },
+    "from": {
+      "text": "from",
+      "file": "from.ogg",
+      "bytes": 1457,
+      "durationSeconds": 0.4644,
+      "sha256": "644c13690cb0a3259908155f5bc379969289a579aad426b857e40dbe84a24610"
+    },
+    "with": {
+      "text": "with",
+      "file": "with.ogg",
+      "bytes": 804,
+      "durationSeconds": 0.1974,
+      "sha256": "71f98aa678f3eb47a0ad6640afbcc06cc0bc14f71af35c7a459bb1cb61962370"
+    },
+    "after": {
+      "text": "after",
+      "file": "after.ogg",
+      "bytes": 1523,
+      "durationSeconds": 0.4528,
+      "sha256": "36f8cfb22b74a20483ea872243883335a42f47a43f3f28145f650384f6d6e36e"
+    },
+    "before": {
+      "text": "before",
+      "file": "before.ogg",
+      "bytes": 1538,
+      "durationSeconds": 0.4876,
+      "sha256": "0aa0da6f96baf068d4cd703f01763b75009d4dd0b46a26c51e3736fabfe364a7"
+    },
+    "erases-distinctions-between": {
+      "text": "erases distinctions between",
+      "file": "erases-distinctions-between.ogg",
+      "bytes": 5764,
+      "durationSeconds": 1.8112,
+      "sha256": "f665ed5406dd0d2c4b8a57d16d6d3e08028ada7ad03ece4367b86aa81810d2ef"
+    },
+    "and": {
+      "text": "and",
+      "file": "and.ogg",
+      "bytes": 1214,
+      "durationSeconds": 0.3483,
+      "sha256": "af9f0c90124b80b1679e4b75e8cd9365ac60eb29893d985e0a2c3477fba64e5a"
+    }
+  }
+}
