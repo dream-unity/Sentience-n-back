@@ -1,0 +1,46 @@
+{
+  "version": "3.0.0",
+  "source": "f43cd92bf17254f7c6c5d37b9cf8d84941250356",
+  "routes": [
+    "/sentience-n-back/",
+    "/cognivision/sentience-n-back/"
+  ],
+  "files": {
+    "index.html": {
+      "bytes": 33247,
+      "sha256": "7bf86ddabd39d8e484cb40860c4963987602ed125bcf807c2878070b01ffc18c"
+    },
+    "style.css": {
+      "bytes": 8306,
+      "sha256": "43cca075cab21a430f1fab053725463c03ea79179c46835db075c909312addf6"
+    },
+    "relational-core.js": {
+      "bytes": 19470,
+      "sha256": "4c1b4af799321144b34d44faf8ef13e4276b75c69288ba293cf4de823386d52b"
+    },
+    "number-core.js": {
+      "bytes": 4133,
+      "sha256": "e4e9a443762bef6ba5ad9e9f9b171d5ac8f2428fb789632f5a9920b89808464f"
+    },
+    "number-speech-data.js": {
+      "bytes": 257512,
+      "sha256": "e051762fb4207b8e04c0fb8b0e1a79766edbf87874b3483e06aa5a6163f71b3d"
+    },
+    "audio-clips.js": {
+      "bytes": 63444,
+      "sha256": "4b860af7b99f65a15c35f587a544011930879c6f4b07381f3a5cd3f6713b5208"
+    },
+    "audio-player.js": {
+      "bytes": 33784,
+      "sha256": "79c197fd666f388d8f280e63de0d7c9ef56b1ccb5bd9676db431107b71d15a70"
+    },
+    "app.js": {
+      "bytes": 23780,
+      "sha256": "11a3bc1eca5e9b34025658ecdd89d6d54d040d82cdd2498bf282fca3e60313b8"
+    },
+    ".nojekyll": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
